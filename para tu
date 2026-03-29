@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Razones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --soft-pink: #fbc2eb;
+            --dark-pink: #ff4d6d;
+            --pixel-black: #1a1a1a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff5f7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Decoración de Flores Románticas */
+        .flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            animation: float 15s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Pantalla de Inicio Estilo Hacker/Gamer */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--soft-pink) 0%, #fff5f7 100%);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--dark-pink);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-shadow: 3px 3px 0px #fff;
+            margin: 20px;
+            z-index: 5;
+        }
+
+        /* Corazón Minecraft */
+        .pixel-heart {
+            width: 60px;
+            height: 60px;
+            background-color: var(--dark-pink);
+            position: relative;
+            box-shadow: 6px 6px 0 var(--pixel-black);
+            margin-bottom: 50px;
+            animation: beat 0.8s infinite alternate;
+            z-index: 5;
+        }
+
+        .pixel-heart::before, .pixel-heart::after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: var(--dark-pink);
+        }
+
+        .pixel-heart::before { top: -30px; left: 0; }
+        .pixel-heart::after { left: -30px; top: 0; }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        button {
+            padding: 16px 32px;
+            font-family: 'Press Start 2P', cursive;
+            background-color: var(--dark-pink);
+            color: white;
+            border: 4px solid var(--pixel-black);
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 5px 5px 0px var(--pixel-black);
+            z-index: 5;
+            font-size: 0.7rem;
+        }
+
+        button:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px var(--pixel-black);
+            background-color: #ff6384;
+        }
+
+        /* Lista de Razones Profesional */
+        #reasons {
+            padding: 60px 15px;
+            display: none;
+            background: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .reason-card {
+            background: #fffafa;
+            margin: 10px 0;
+            padding: 20px;
+            border-left: 8px solid var(--dark-pink);
+            border-radius: 4px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+
+        .reason-card:hover {
+            transform: translateX(8px);
+            background: #ffeef2;
+        }
+
+        .num {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            color: var(--primary-pink);
+            margin-right: 15px;
+            min-width: 45px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="flower-container"></div>
+
+    <section id="home">
+        <div class="pixel-heart"></div>
+        <h1>100 RAZONES DE POR QUÉ<br>AMO A MELANI</h1>
+        <button onclick="reveal()">DESENCRIPTAR DATOS</button>
+    </section>
+
+    <section id="reasons">
+        <div class="container">
+            <h2 style="text-align: center; font-family: 'Press Start 2P'; font-size: 0.8rem; color: #999; margin-bottom: 40px;">Cargando sentimientos... 100%</h2>
+            <div id="list"></div>
+        </div>
+    </section>
+
+    <script>
+        // Generador de Flores
+        const fContainer = document.getElementById('flower-container');
+        const flowers = ['🌸', '🌺', '🌷', '🌹', '✨'];
+        for (let i = 0; i < 40; i++) {
+            let f = document.createElement('div');
+            f.className = 'flower';
+            f.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            f.style.left = Math.random() * 98 + 'vw';
+            f.style.animationDelay = Math.random() * 12 + 's';
+            f.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            fContainer.appendChild(f);
+        }
+
+        // 100 Razones Únicas (Filtradas)
+        const razones = [
+            "Por el brillo tan especial de tu mirada.",
+            "Porque tu inteligencia es algo que admiro profundamente.",
+            "Por la paz que siento con solo estar a tu lado.",
+            "Tu risa es mi sonido favorito en todo el mundo.",
+            "Por la nobleza que demuestras en cada gesto.",
+            "Porque eres mi lugar seguro en cualquier momento.",
+            "Tu sentido del humor hace que todo sea más ligero.",
+            "Por la valentía con la que enfrentas tus propios retos.",
+            "Porque contigo el tiempo vuela y se detiene al mismo tiempo.",
+            "Por cómo cuidas cada detalle de lo que te apasiona.",
+            "Tu voz tiene la frecuencia exacta para calmarme.",
+            "Porque eres la persona más auténtica que he conocido.",
+            "Por la pasión que pones en cada uno de tus sueños.",
+            "Tu paciencia es una virtud que valoro infinitamente.",
+            "Porque eres mi compañera ideal para cualquier plan.",
+            "Por la calidez que transmites sin decir una palabra.",
+            "Tu manera de encontrar belleza en las cosas más simples.",
+            "Porque compartimos una conexión que no necesita explicaciones.",
+            "Por la seguridad que me das con tu sola presencia.",
+            "Tu honestidad es algo que respeto por sobre todas las cosas.",
+            "Porque respetas mi esencia y me dejas ser yo mismo.",
+            "Por las conversaciones nocturnas que siempre se quedan cortas.",
+            "Tu creatividad siempre encuentra una forma de sorprenderme.",
+            "Porque eres el regalo más valioso de mi realidad.",
+            "Por la suavidad y calma que hay en tu mirada.",
+            "Tu presencia es lo que le da color a mis días grises.",
+            "Porque nuestra complicidad es algo único y difícil de hallar.",
+            "Por la madurez con la que manejas los momentos difíciles.",
+            "Tu bondad es la luz más pura que he visto jamás.",
+            "Porque eres una mujer increíblemente fuerte e inspiradora.",
+            "Por los proyectos que imaginamos construir paso a paso.",
+            "Tu estilo y tu forma de ver la vida me fascinan.",
+            "Porque eres mi apoyo más sincero en todo momento.",
+            "Por la forma en que cuidas de quienes son importantes para ti.",
+            "Tu energía positiva tiene el poder de cambiar mi día entero.",
+            "Porque contigo cada pequeña aventura vale la pena.",
+            "Por la lealtad que demuestras en tus convicciones.",
+            "Tu inteligencia emocional es algo que admiro cada día.",
+            "Porque eres mi mayor inspiración para crecer constantemente.",
+            "Por cómo me escuchas con tanta atención y respeto.",
+            "Tu sencillez es lo que te hace brillar de forma natural.",
+            "Porque no existe nadie en el planeta que se compare a ti.",
+            "Por la forma en que entrelazas tu mano con la mía.",
+            "Tu perseverancia me enseña a nunca rendirme.",
+            "Porque confío en ti más que en cualquier otra persona.",
+            "Por las bromas internas que solo nosotros comprendemos.",
+            "Tu ternura es el refugio más dulce que tengo.",
+            "Porque eres la persona con la que quiero vivirlo todo.",
+            "Por cómo te emocionas con las pequeñas cosas de la vida.",
+            "Tu presencia es mi recordatorio de que todo estará bien.",
+            "Porque eres la dueña de este corazón pixelado.",
+            "Por la forma en que me miras cuando no te das cuenta.",
+            "Tu integridad como persona es algo que siempre admiraré.",
+            "Porque contigo no existen filtros ni máscaras.",
+            "Por la delicadeza que pones en todo lo que haces.",
+            "Tu capacidad de comprender lo que siento sin hablar.",
+            "Porque eres mi refugio en medio del caos del mundo.",
+            "Por la fuerza con la que defiendes lo que consideras justo.",
+            "Tu sabiduría siempre me ofrece una perspectiva nueva.",
+            "Porque eres el núcleo de mi felicidad en el presente.",
+            "Por las canciones que ahora tienen un nuevo significado.",
+            "Tu elegancia natural me deja sin palabras cada día.",
+            "Porque formamos el equipo más sólido que he conocido.",
+            "Por cómo me haces sentir en calma y protegido.",
+            "Tu curiosidad por descubrir el mundo es contagiosa.",
+            "Porque eres el complemento perfecto para mi vida.",
+            "Por la forma en que estás presente cuando más se necesita.",
+            "Tu generosidad con los demás es realmente admirable.",
+            "Porque eres el motivo detrás de mis sonrisas espontáneas.",
+            "Por la armonía que traes a mis días más desordenados.",
+            "Tu forma de expresarte es algo que me encanta observar.",
+            "Porque eres hermosa en cada una de tus facetas.",
+            "Por esos mensajes que llegan justo cuando los necesito.",
+            "Tu capacidad de buscar siempre el equilibrio y la paz.",
+            "Porque contigo la rutina se vuelve algo extraordinario.",
+            "Por cómo haces que los retos parezcan más sencillos.",
+            "Tu intuición siempre es un guía muy acertada.",
+            "Porque eres mi pilar en los momentos de incertidumbre.",
+            "Por la forma en que respetas mis espacios y silencios.",
+            "Tu dedicación en cada meta que te propones alcanzar.",
+            "Porque eres la persona que más logra hacerme reír.",
+            "Por la alegría genuina que aportas a mi existencia.",
+            "Tu voluntad inquebrantable es digna de todo mi respeto.",
+            "Porque eres mi primer pensamiento al comenzar el día.",
+            "Por la complicidad absoluta que compartimos en todo.",
+            "Tu manera de hablar sobre lo que amas me cautiva.",
+            "Porque contigo me siento como en casa, donde sea.",
+            "Por cómo logras que cada instante a tu lado sea único.",
+            "Tu nobleza de espíritu es tu cualidad más grande.",
+            "Porque eres el centro de mis mejores reflexiones.",
+            "Por el equilibrio perfecto que traes a mi mundo.",
+            "Tu carisma natural atrae cosas positivas a tu alrededor.",
+            "Porque eres la persona con la que más disfruto conversar.",
+            "Por la forma en que me haces sentir valorado de verdad.",
+            "Tu espíritu libre es algo de lo que me enamoro a diario.",
+            "Porque cada detalle de tu personalidad me fascina.",
+            "Por todos los momentos bonitos que ya atesoramos.",
+            "Por la promesa de un futuro lleno de historias juntos.",
+            "Porque te amo por tu esencia, por tu alma y por ser tú.",
+            "Porque, simplemente, eres la persona de mi vida."
+        ];
+
+        function reveal() {
+            document.getElementById('home').style.display = 'none';
+            const list = document.getElementById('list');
+            document.getElementById('reasons').style.display = 'block';
+            
+            razones.forEach((r, i) => {
+                const card = document.createElement('div');
+                card.className = 'reason-card';
+                card.innerHTML = `<span class="num">#${i + 1}</span> <span>${r}</span>`;
+                list.appendChild(card);
+            });
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
